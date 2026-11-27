@@ -1,0 +1,44 @@
+# service.yaml — 本系统的标准导入清单（自举样板：第一个被业务控制台导入的系统就是本系统）。
+# schema 权威=specs/system-import.md；本文件是 schema v1 的 dogfood 实例。
+apiVersion: biz/v1
+kind: SystemImport
+metadata:
+  name: common-bussiness-system
+  displayName: 企业业务系统（商业抽象层+业务管理层）
+  scope: common-bussiness-system   # 居住地=系统名（layout 惯例；系统对象恒落系统 scope）
+  revision: 1
+spec:
+  goal: 给业务系统一个家——商业需求/知识/规则/默认 workflow 描述的抽象层，并以标准格式导入、管理其他业务系统
+  origin:
+    repo: friddle-self-recursive-agent/common_bussiness_system
+    layout: standard               # standard=本仓目录形（docs/ specs/ examples/ impl/）
+  deploy:
+    managedBy: deploy-system       # 独立运行面归 deploy-system（不与 core Go 二进制打包）
+    runtime: standalone
+    lossyAllowed: false            # 本系统是主线持久化（对照：内置侧独立 sqlite 可丢失）
+  docs:                            # 导入=接入设计文档面（docType 对齐 core_design 词表）
+    - { path: docs/requirements.md, docType: Requirements, importance: 90, tags: [biz:requirements] }
+    - { path: docs/knowledge.md, docType: Knowledge, importance: 80, tags: [biz:knowledge] }
+    - { path: docs/rules.md, docType: Rule, importance: 95, tags: [biz:rules] }
+    - { path: docs/workflows.md, docType: WorkflowDesign, importance: 85, tags: [biz:workflows] }
+    - { path: specs/system-import.md, docType: Spec, importance: 95, tags: [biz:import] }
+    - { path: specs/plugin-pages.md, docType: Spec, importance: 85, tags: [biz:pages] }
+    - { path: specs/user-system-binding.md, docType: Spec, importance: 85, tags: [biz:binding] }
+    - { path: specs/permissions.md, docType: Spec, importance: 95, tags: [biz:permissions] }
+  workflows:                       # 默认 workflow 描述（声明面；运行=core-system Workflow 机制）
+    - { name: biz-system-import, doc: docs/workflows.md#BIZ-WF-1, trigger: SystemImportRequested }
+    - { name: biz-binding-approval, doc: docs/workflows.md#BIZ-WF-2, trigger: BindingRequested }
+    - { name: biz-page-mount, doc: docs/workflows.md#BIZ-WF-3, trigger: PageMountRequested }
+    - { name: biz-permission-change, doc: docs/workflows.md#BIZ-WF-4, trigger: PermissionChangeRequested }
+    - { name: biz-reconcile, doc: docs/workflows.md#BIZ-WF-5, trigger: reconcile }
+    - { name: biz-docs-maintain, doc: docs/workflows.md#BIZ-WF-6, trigger: DriftReport }
+  pages:                           # 业务控制台页面挂载（本系统仅声明 Welcome/Workflow 两个原生区）
+    - { id: biz-welcome, kind: native, section: welcome, title: 业务总览, selfControlled: true }
+    - { id: biz-workflows, kind: native, section: workflows, title: 业务工作流, selfControlled: true }
+  userSystemBinding:               # 用户系统绑定（本系统绑定主用户系统；规范=specs/user-system-binding.md）
+    mode: bound
+    userSystemRef: { name: core-user-system, scope: global }
+    accountMapping: principal      # 主体映射（不做逐账号复制）
+  permissions:
+    profile: strict-default        # 缺省高权限档（specs/permissions.md）：导入/绑定/挂载/变更默认人审
+    gates: [system-import, page-mount, binding-change, workflow-change, permission-change]

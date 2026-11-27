@@ -1,0 +1,41 @@
+# codie-bi 导入清单示例（真实系统的第一导入样例；BIZ-REQ-004/007 验收锚）。
+# codie-bi 是既有业务系统（独立仓独立运行）——manifest 只声明接入面，不改其运行形态。
+apiVersion: biz/v1
+kind: SystemImport
+metadata:
+  name: codie-bi
+  displayName: Codie BI（商业智能分析）
+  revision: 1
+spec:
+  goal: 商业智能看板与分析——以业务视角接入统一目录、审批与对账
+  origin:
+    repo: friddle-self-recursive-agent/codie-bi      # 示例路径；以实际仓为准
+    layout: custom                                    # 非 standard 布局：docs 段逐文件显式声明
+    role: business
+  deploy:
+    managedBy: deploy-system
+    runtime: standalone
+    lossyAllowed: false
+  docs:
+    - { path: README.md, docType: Description, importance: 70, tags: [biz:overview] }
+    - { path: docs/requirements.md, docType: Requirements, importance: 80, tags: [biz:requirements] }
+    - { path: docs/datamodel.md, docType: DataDesign, importance: 85, tags: [biz:knowledge] }
+  workflows:
+    - { name: codie-bi-report-refresh, doc: docs/workflows.md#refresh, trigger: reconcile }
+  pages:
+    - id: codie-bi-dashboard
+      kind: plugin
+      section: tools
+      title: BI 看板
+      entry: https://codie-bi.example/dashboard       # 独立入口（示意）
+      selfControlled: true
+      dataRefs: []                                    # v1 不申请数据引用；缺省空=诚实无
+      version: 0.1.0
+  userSystemBinding:
+    mode: bound
+    userSystemRef: { name: core-user-system, scope: global }
+    accountMapping: principal
+    roles: [biz-viewer]
+  permissions:
+    profile: strict-default
+    gates: [system-import, page-mount, binding-change, workflow-change, permission-change]
