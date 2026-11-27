@@ -24,7 +24,7 @@ common_bussiness_system        本仓：商业抽象层 + 业务管理层（独�
   └─ 其他业务系统…（标准导入格式，specs/system-import.md）
 ```
 
-旧口径勘误：core_design 曾把 common-business-system 描述为"core_system 里的约束层、实例继承"——**作废**。它不是层，不是继承骨架，是独立 system；被管理的业务系统（如 sybran）与本系统是"导入/管理"关系，不是"实例继承"关系。
+旧口径勘误：core_design 曾把 common-business-system 描述为"core_system 里的约束层、实例继承"——**作废**。它不是层，不是继承骨架，是独立 system；被管理的业务系统（如某业务系统）与本系统是"导入/管理"关系，不是"实例继承"关系。
 
 ## 2. 本仓结构（= 一个业务 system 的标准仓形）
 
