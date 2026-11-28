@@ -61,6 +61,14 @@ draft → submitted → approved → executing → done
 | 业务工作流 | Business workflow | 本仓 docs/workflows.md 声明的默认流程（导入对账/绑定审批等） |
 | 描述 | Description | 被导入系统的 goal/desc 文档（业务控制台 Welcome 区的"描述"来源） |
 
+## K-7 业务域（Scope Domain）
+
+scope 顶层切面 `core`/`business`/`shared`，目录即域+scope；每个 business 域有一个 scope-service（一 scope 一 service 一 agent），承载概念/默认 workflow/规则，通过 Interface 契约注册到 core。**隔离是切面不是墙**：默认看多少（docsPolicy.read 收敛）≠ 能看到多少（onDemand 下钻 + eventScopes 全域）。权威=core_system `concepts/business-scope.md`；本仓规范=`specs/scope-domains.md`。
+
+## K-8 关注项（Concern）
+
+"我声明关心什么、系统替我盯着、命中先给我看再按规矩处理" = Concern 声明（target/watch/condition/action/gate）。**只声明不执行**，命中落 workflow；引用 Metrics/DataMetrics 不复制（BusinessMetrics 不建）。业务层所有"实时监控/替我处理"需求统一为 Concern 实例。权威=`docs/concerns.md`。
+
 ## 可行性分析
 
 | 风险 | 等级 | 说明 | 缓解 |

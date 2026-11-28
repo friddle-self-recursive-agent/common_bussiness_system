@@ -7,6 +7,7 @@ metadata:
   displayName: 企业业务系统（商业抽象层+业务管理层）
   scope: common-bussiness-system   # 居住地=系统名（layout 惯例；系统对象恒落系统 scope）
   revision: 1
+  domains: [business]             # 业务域切面（2026-11-29；权威=core_system concepts/business-scope.md + specs/scope-domains.md）
 spec:
   goal: 给业务系统一个家——商业需求/知识/规则/默认 workflow 描述的抽象层，并以标准格式导入、管理其他业务系统
   origin:

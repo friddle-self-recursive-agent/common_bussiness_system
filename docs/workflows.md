@@ -1,6 +1,8 @@
 # 默认 Workflow 描述（BIZ-WF）
 
-> 业务管理层默认流程的声明面。编号稳定（BIZ-WF-x）；运行承载=core-system Workflow 机制（相位机/审批闸/对账循环），本文件只做业务描述。状态=设计初稿（2026-11-27，待评审）。
+> 业务管理层默认流程的声明面。编号稳定（BIZ-WF-x）；运行承载=core-system Workflow 机制（相位机/审批闸/对账循环），本文件只做业务描述。状态=定稿（终态制）。
+
+> **默认 Workflow 层级（2026-11-29）**：`builtin-default`（core 出厂，immutableNodes 不动）→ `business-template`（scope-service 的 `defaultWorkflows` 自带，导入即带）→ `instance`（fork 副本，只改绑定值/审批档）。Concern 命中执行的 workflow 落在本层级内。权威=core_system `concepts/business-scope.md` §4 + `specs/scope-domains.md` §3。
 
 ## BIZ-WF-1 系统导入（biz-system-import）
 

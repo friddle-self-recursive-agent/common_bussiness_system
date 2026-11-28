@@ -33,12 +33,14 @@ common_bussiness_system        本仓：商业抽象层 + 业务管理层（独�
 | `service.yaml` | **标准导入清单（自举样板）** | 本系统自己就是第一个被导入的对象（dogfood） |
 | `docs/requirements.md` | 基础商业需求 | BIZ-REQ-001..012 |
 | `docs/knowledge.md` | 商业知识 | 企业分析五域元模式、术语表、领域骨架 |
-| `docs/rules.md` | 业务设计规则 | R-BIZ-1..7（承接）+ R-BIZ-8..12（导入族新增） |
+| `docs/rules.md` | 业务设计规则 | R-BIZ-1..7（承接）+ R-BIZ-8..12（导入族）+ R-BIZ-13..16（关注族） |
 | `docs/workflows.md` | 默认 workflow 描述 | BIZ-WF-1..6（导入对账/绑定审批/页面挂载/权限变更/业务对账/描述维护） |
+| `docs/concerns.md` | **业务关注项规范** | Concern（关注项）=业务词形 Monitor+AgentRun 声明，只声明不执行（权威机制=core_system concepts/business-scope.md §4） |
 | `specs/system-import.md` | **系统导入规范** | manifest schema v1（五段）+ 校验 + 导入流程 |
 | `specs/plugin-pages.md` | 自定义页面规范 | 像插件一样自带页面、自己控制（发现/导入/挂载/权限域） |
 | `specs/user-system-binding.md` | 用户系统绑定规范 | 被导入系统如何绑定用户系统（账号映射/角色授予/撤销） |
 | `specs/permissions.md` | 权限缺省要求 | 高权限缺省：分级、闸点、缺省不放宽 |
+| `specs/scope-domains.md` | **业务域规范** | scope 顶层域（core/business/shared）+ scope-service + 默认 workflow 层级 + 软隔离（权威机制=core_system concepts/business-scope.md） |
 | `examples/` | 真实示例 | codie-bi 导入清单、company-info 导入清单、sre-system 页面声明 |
 | `docs/company-info/` | **公司信息业务流完整设计** | 第一个按五域框架构建的具体业务系统实例（对象/流/控制/观测/循环），配套 `examples/company-info.manifest.yaml` |
 | `impl/` | 实现占位 | 独立运行形态声明（deploy-system 管理；非 go 打包） |

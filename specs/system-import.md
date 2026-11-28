@@ -18,6 +18,7 @@ metadata:
   name: <system-name>          # kebab-case；=居住地 scope（目录即 scope 惯例）
   displayName: <人话名>
   revision: <int>
+  domains: [core|business|shared]   # 2026-11-29 业务域切面（权威=core_system concepts/business-scope.md；本仓 specs/scope-domains.md）
 spec:
   goal: <一句话使命>
   origin:
