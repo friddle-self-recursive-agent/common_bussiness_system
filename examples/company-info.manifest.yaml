@@ -1,0 +1,50 @@
+# 公司信息业务系统导入清单（SystemImport manifest v1）
+# schema 权威=specs/system-import.md；业务设计权威=docs/company-info/；docType 全部取自 core/scheme.yaml 注册表。
+apiVersion: biz/v1
+kind: SystemImport
+metadata:
+  name: company-info-system
+  displayName: 公司信息业务系统（五域业务流）
+  scope: company-info-system
+  revision: 1
+spec:
+  goal: 用五域模型管理公司主体/组织/证照/印章/账户/合同/报表的声明、审批、观测与对账
+  origin:
+    repo: friddle-self-recursive-agent/common_bussiness_system
+    layout: standard
+    role: business
+  deploy:
+    managedBy: deploy-system
+    runtime: standalone
+    lossyAllowed: false
+  docs:
+    - { path: docs/company-info/README.md,        docType: Requirements,   importance: 90, tags: [biz:requirements] }
+    - { path: docs/company-info/state-model.md,   docType: StateModel,     importance: 95, tags: [biz:state-model] }
+    - { path: docs/company-info/data-design.md,   docType: DataDesign,     importance: 95, tags: [biz:data-design] }
+    - { path: docs/company-info/metrics.md,       docType: Metrics,        importance: 90, tags: [biz:metrics] }
+    - { path: docs/company-info/reconcile.md,     docType: WorkflowDesign, importance: 90, tags: [biz:reconcile] }
+    - { path: docs/company-info/workflows.md,     docType: WorkflowDesign, importance: 85, tags: [biz:workflows] }
+    - { path: docs/company-info/pages.md,         docType: WorkflowDesign, importance: 80, tags: [biz:pages] }
+    - { path: docs/rules.md,                      docType: Rule,           importance: 95, tags: [biz:rules] }
+  workflows:
+    - { name: ci-entity-change,  doc: docs/company-info/workflows.md#ci-entity-change,  trigger: EntityChangeRequested }
+    - { name: ci-seal-use,       doc: docs/company-info/workflows.md#ci-seal-use,       trigger: SealUseRequested }
+    - { name: ci-bank-change,    doc: docs/company-info/workflows.md#ci-bank-change,    trigger: BankChangeRequested }
+    - { name: ci-contract-sign,  doc: docs/company-info/workflows.md#ci-contract-sign,  trigger: ContractSignRequested }
+    - { name: ci-disclosure,     doc: docs/company-info/workflows.md#ci-disclosure,     trigger: DisclosureRequested }
+    - { name: ci-org-role,       doc: docs/company-info/workflows.md#ci-org-role,       trigger: OrgRoleRequested }
+    - { name: ci-reconcile,      doc: docs/company-info/workflows.md#ci-reconcile,      trigger: reconcile }
+  pages:
+    - { id: company-info-dashboard, kind: plugin, section: tools,   title: 公司信息驾驶舱,
+        entry: https://company-info.example/panel, selfControlled: true,
+        dataRefs: [ { ref: system-catalog, access: read }, { ref: entity-status, access: read } ],
+        version: 1.0.0 }
+    - { id: company-info-native,    kind: native, section: welcome, title: 公司信息总览, selfControlled: true }
+  userSystemBinding:
+    mode: bound
+    userSystemRef: { name: core-user-system, scope: global }
+    accountMapping: principal
+    roles: [biz-viewer, biz-operator, biz-approver]
+  permissions:
+    profile: strict-default
+    gates: [system-import, page-mount, binding-change, workflow-change, permission-change]
