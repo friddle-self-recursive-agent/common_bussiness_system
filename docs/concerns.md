@@ -17,7 +17,7 @@ apiVersion: biz/v1
 kind: Concern
 metadata: { name: vip-consumption-watch, scope: business/company-info-system, revision: 1 }
 spec:
-  target: { system: bi-system, entity: vip_consumption, ref: WorkService/global/bi-system#data.entities[vip_consumption] }
+  target: { system: bi-system, entity: vip_consumption, ref: "WorkService/global/bi-system#data.entities[vip_consumption]" }
   watch: { metrics: [vip_daily_amount], dataMetrics: [vip_feed_slo], events: [MetricThreshold, ExternalChanged, DriftReport] }
   condition: { op: gt, limit: 100000, window: 1d, consecutive: 2 }
   action:

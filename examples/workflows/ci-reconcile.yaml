@@ -1,0 +1,50 @@
+# ci-reconcile — 公司信息业务系统对账循环（docs/company-info/reconcile.md L1..L5 的权威声明形式）。
+# 层级=business-template（scope-service defaultWorkflows 自带，导入即带，specs/scope-domains.md §2/§3）；
+# 词形参照 core_system_instance/examples/workflows/*.yaml；判定流全自动，人审只挂在差异升级后的业务流。
+apiVersion: core/v1
+kind: Workflow
+metadata:
+  name: ci-reconcile
+  scope: company-info-system
+  labels:
+    biz/tier: business-template
+spec:
+  enabled: false
+  immutableNodes: false
+  services:
+    involved: [company-info-system]
+    mode: act
+  triggers:
+    events:
+      types: [ReconcileTick, EntityDrift, BankReconcileDiff, OrgRoleDrift, ContractDrift, DisclosureDrift]
+      minLevel: info
+    timer:
+      enabled: true
+      interval: 1d                   # L1/L4 每日；L2 日终、L3 每周、L5 披露后——以事件驱动细分，timer 只兜底
+      resync: 1d
+  entryPoints:
+    - {node: check, phase: Checking, enabled: true, events: [ReconcileTick], description: "入口：定时对账循环（L1..L5 逐条，幂等全量）"}
+    - {node: escalate, phase: Escalating, enabled: true, events: [EntityDrift, BankReconcileDiff, OrgRoleDrift, ContractDrift, DisclosureDrift], description: "入口：指标越限/差异事件直接进入升级三路"}
+  approval:
+    mode: agent
+    autoCriteria: "对账为判定流（只检出差异产事件），全自动；差异升级到对应业务流后按该流闸档人审（G1..G6）"
+    maxRiskLevel: low
+  phases:
+    - {name: check,    phase: Checking,   title: "1. 五循环核对（L1 主体/L2 银行/L3 组织/L4 合同/L5 披露）", unit: agent, op: ci-reconcile-check, modelTier: standard, refDocs: [ci-reconcile]}
+    - {name: escalate, phase: Escalating, title: "2. 差异升级三路（owner-workflow / root / 通知）", unit: gate, op: escalate-route}
+    - {name: insync,   phase: Reporting,  title: "3. 收敛回写（InSync → 系统目录现实态）", unit: connectops, op: status-writeback, modelTier: low}
+  transitions:
+    - {from: Checking,   on: insync, to: Reporting}
+    - {from: Checking,   on: diff,   to: Escalating}
+    - {from: Escalating, on: advance, to: Reporting}
+  onEscalate: {action: pause, notify: bind-role}
+  onFailed:
+    backoff: 30s*2^n
+    maxAttempts: 3
+    rollbackPolicy: never           # 对账只读，无回退面（scheme 枚举 never|auto|ask|by-step）
+    escalate: {to: root, notify: bind-role}
+  brakes: {cooldown: 2m, maxMutationsPerTick: 10}   # 连续 N 拍才升级（对账误报缓解，docs/company-info/reconcile.md）
+  regression:
+    statusWriteback: true
+    targetPhaseOnConverge: InSync
+    reports: [DriftReport, SessionLog]

@@ -41,7 +41,7 @@ common_bussiness_system        本仓：商业抽象层 + 业务管理层（独�
 | `specs/user-system-binding.md` | 用户系统绑定规范 | 被导入系统如何绑定用户系统（账号映射/角色授予/撤销） |
 | `specs/permissions.md` | 权限缺省要求 | 高权限缺省：分级、闸点、缺省不放宽 |
 | `specs/scope-domains.md` | **业务域规范** | scope 顶层域（core/business/shared）+ scope-service + 默认 workflow 层级 + 软隔离（权威机制=core_system concepts/business-scope.md） |
-| `examples/` | 真实示例 | codie-bi 导入清单、company-info 导入清单、sre-system 页面声明 |
+| `examples/` | 真实示例 | codie-bi/company-info 导入清单、sre-system 页面声明、`concerns/`（Concern 样例）、`workflows/`（4 件 workflow 权威声明样例） |
 | `docs/company-info/` | **公司信息业务流完整设计** | 第一个按五域框架构建的具体业务系统实例（对象/流/控制/观测/循环），配套 `examples/company-info.manifest.yaml` |
 | `impl/` | 实现占位 | 独立运行形态声明（deploy-system 管理；非 go 打包） |
 
@@ -49,7 +49,7 @@ common_bussiness_system        本仓：商业抽象层 + 业务管理层（独�
 
 [docs/company-info/README.md](docs/company-info/README.md) 是按本仓五域框架构建的**第一个完整业务流设计**：7 个对象状态机、8 条信息流、6 个控制闸门、7 项指标、5 条对账循环、7 条业务 workflow、2 个页面声明。导入清单 [examples/company-info.manifest.yaml](examples/company-info.manifest.yaml) 已按 schema v1 五段写好，docType 全部取自 core/scheme.yaml 注册表。
 
-> 已知实现缺口（诚实记录，不冒充已上线）：业务控制台的 plugin-page 渲染器尚未实现（declared-unwired）；本仓 `service.yaml` 的 `Knowledge`/`Spec` docType 不在 core/scheme.yaml 注册表内，导入前需对齐（见导入实测记录）。
+> 已知实现缺口（诚实记录，不冒充已上线）：业务控制台的 plugin-page 渲染器尚未实现（declared-unwired，见 impl/business-console.md 演进项）。docType 词形已于 2026-11-29 对齐 core/scheme.yaml 注册表（原 Knowledge/Spec→Desc/Rule，service.yaml 已校正）；manifest/concern/workflow 样例全量 yaml.parse 通过，校验记录见 specs/system-import.md §7。
 
 **导入就是导入这些文档和描述**：把被导入系统的 docs/工作流描述/页面声明/绑定声明接入业务控制台（设计文档面 + 业务视角运行面），零代码打包进 core。
 

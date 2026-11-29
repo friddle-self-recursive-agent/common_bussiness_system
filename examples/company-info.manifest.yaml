@@ -7,6 +7,7 @@ metadata:
   displayName: 公司信息业务系统（五域业务流）
   scope: company-info-system
   revision: 1
+  domains: [business]             # 业务域切面（specs/scope-domains.md）
 spec:
   goal: 用五域模型管理公司主体/组织/证照/印章/账户/合同/报表的声明、审批、观测与对账
   origin:

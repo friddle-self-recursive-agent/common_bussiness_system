@@ -1,0 +1,52 @@
+# biz-system-import — 系统导入流（BIZ-WF-1 权威声明形式）。
+# 词形参照 core_system_instance/examples/workflows/*.yaml；业务相位词形见 docs/workflows.md BIZ-WF-1，
+# 机制词（cored/docsRoot/scope 内部词形）不出现在业务面（R-BIZ-12）。
+apiVersion: core/v1
+kind: Workflow
+metadata:
+  name: biz-system-import
+  scope: common-bussiness-system
+  labels:
+    biz/tier: builtin-default       # CBS 默认流；immutableNodes 不动（docs/workflows.md 层级声明）
+spec:
+  enabled: false
+  immutableNodes: true              # 默认流本体不可改（实例=fork 副本走 instance 层）
+  undeletable: true
+  services:
+    involved: [common-bussiness-system]
+    mode: act
+  triggers:
+    events:
+      types: [SystemImportRequested]
+      minLevel: info
+  entryPoints:
+    - {node: draft, phase: Drafted, enabled: true, events: [SystemImportRequested], description: "入口：用户在业务控制台提交导入清单（manifest）或 CLI"}
+  approval:                         # awaiting-approval 必人审（R-BIZ-9 / specs/permissions.md 五闸之一）
+    mode: human
+    maxRiskLevel: high
+  phases:
+    - {name: draft,     phase: Drafted,          title: "1. 清单起草（五段 manifest）",        unit: agent,      op: draft-manifest, modelTier: standard, refDocs: [biz-system-import]}
+    - {name: validate,  phase: Validating,       title: "2. 静态闸（schema/lint 六判据）",     unit: connectops, op: lint-manifest, modelTier: low}
+    - {name: approve,   phase: AwaitingApproval, title: "3. 人审（五段逐项 + 豁免逐条）",      unit: gate,       op: approval-check}
+    - {name: import,    phase: Importing,        title: "4. 接入（docs/工作流描述/页面声明进设计文档面）", unit: service, op: import-docs, service: common-bussiness-system, contextPassing: {previousRound: true, fields: [manifest, lint]}}
+    - {name: reconcile, phase: Reconciling,      title: "5. 首轮对账（BIZ-WF-5①导入态）",     unit: agent,      op: reconcile-check, modelTier: standard}
+  transitions:
+    - {from: Drafted,          on: advance,          to: Validating}
+    - {from: Validating,       on: advance,          to: AwaitingApproval}
+    - {from: Validating,       on: lint-reject,      to: Drafted}        # 静态闸拒绝=退回起草并显式列拒绝项
+    - {from: AwaitingApproval, on: ApprovalGranted,  to: Importing}
+    - {from: AwaitingApproval, on: ApprovalRejected, to: Failed}
+    - {from: Importing,        on: advance,          to: Reconciling}
+    - {from: Reconciling,      on: insync,           to: Done}           # imported：系统目录投影置 imported
+    - {from: Reconciling,      on: diff,             to: Reconciling}    # 对账失败=转 BIZ-WF-5 升级路
+  onEscalate: {action: pause, notify: bind-role}
+  onFailed:
+    backoff: 30s*2^n
+    maxAttempts: 3
+    rollbackPolicy: by-step
+    escalate: {to: root, notify: bind-role}
+  brakes: {cooldown: 2m, maxMutationsPerTick: 5}
+  regression:
+    statusWriteback: true
+    targetPhaseOnConverge: InSync
+    reports: [SessionLog]

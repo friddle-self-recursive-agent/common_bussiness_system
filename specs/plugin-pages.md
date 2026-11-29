@@ -47,6 +47,19 @@ pages:
 - 审批拒绝：页面不出现在发现区以外任何位置（发现区保留声明行=诚实可见）；
 - 下线：被导入系统声明 `retired` 或审批撤销挂载 → 控制台入口移除，声明行留档（审计不删）。
 
+## 验收条款（验收锚=examples/ + BIZ-WF-3）
+
+> 每条判据可机械判定；正例=`examples/sre-system.pages.yaml` + `service.yaml` 页面段。验收=声明面自检，挂载运行见 BIZ-WF-3。
+
+| # | 验收项 | 判据（可机械判定） | 锚点 |
+|---|---|---|---|
+| PP-A1 | 两类 kind | `kind ∈ {native,plugin}`；plugin 必带 `entry`+`selfControlled`；native=标题+条目+深链 | 正例=`service.yaml` biz-welcome/biz-workflows（native）；`sre-system.pages.yaml` sre-dashboard（plugin） |
+| PP-A2 | section 词表 | `section` ∈ 控制台预置区词表（tools/welcome/workflows）；未知=静态闸拒绝 | sre-dashboard `section: tools` |
+| PP-A3 | 权限域独立 | plugin `entry` 为独立域名（非控制台路径注入）；无凭据透传；`dataRefs` 逐条 `access: read` | sre-dashboard `entry: https://sre.example/panel`；`dataRefs: [{ref: system-catalog, access: read}]` |
+| PP-A4 | 挂载审批 | 首次挂载/version 变更均走 BIZ-WF-3 `awaiting-approval`；未审批页面不出现在发现区外 | `docs/workflows.md` BIZ-WF-3；sre 示例 `version: 1.2.0` |
+| PP-A5 | 诚实降级 | 渲染器未实现时声明面标 declared-unwired，不冒充上线 | `impl/business-console.md` how 表 + 演进项 1 |
+| PP-A6 | 对账与下线 | BIZ-WF-5③ 挂载态对账；retired/撤销挂载→入口移除+声明行留档（审计不删） | `docs/workflows.md` BIZ-WF-5；本文件 §5 |
+
 ## 可行性分析
 
 | 风险 | 等级 | 说明 | 缓解 |

@@ -1,0 +1,34 @@
+# sre-system 页面声明示例（BIZ-REQ-005 验收锚：sre-system 示例 pages 声明可被发现→审批→挂载）。
+# schema 权威=specs/system-import.md §2 段3 + specs/plugin-pages.md §4；本文件只截取 manifest 的 pages 段
+# 作独立页面声明样例（sre_system 尚无真实仓，路径为示意）。
+apiVersion: biz/v1
+kind: SystemImport
+metadata:
+  name: sre-system
+  displayName: SRE 运行系统（示意）
+  revision: 1
+  domains: [business]
+spec:
+  goal: 以插件形态自带 SRE 自定义界面，接入业务控制台的发现、审批与挂载
+  origin:
+    repo: friddle-self-recursive-agent/sre_system   # 示意路径；以实际仓为准
+    layout: standard
+    role: business
+  docs:
+    - { path: README.md, docType: Desc, importance: 70, tags: [biz:overview] }
+  workflows:
+    - { name: sre-reconcile, doc: docs/workflows.md#reconcile, trigger: reconcile }
+  pages:                              # 段3：自带页面声明（specs/plugin-pages.md §4 词形）
+    - id: sre-dashboard
+      kind: plugin
+      section: tools                  # 挂载区（控制台预置区词表；未知 section=拒绝）
+      title: SRE 运行面板
+      entry: https://sre.example/panel   # 独立入口（独立域名；非控制台路径注入）
+      selfControlled: true
+      dataRefs:                       # 只读数据引用（逐条审批；缺省空）
+        - { ref: system-catalog, access: read }
+      version: 1.2.0                  # 版本变更=重新人审（BIZ-WF-3）
+  permissions:
+    profile: strict-default
+    gates: [system-import, page-mount, binding-change, workflow-change, permission-change]
+  # userSystemBinding 缺席=未绑定（诚实降级：只能匿名/本地能力，R-BIZ-11）

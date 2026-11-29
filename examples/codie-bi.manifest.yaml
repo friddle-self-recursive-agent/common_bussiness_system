@@ -6,6 +6,7 @@ metadata:
   name: codie-bi
   displayName: Codie BI（商业智能分析）
   revision: 1
+  domains: [business]             # 业务域切面（specs/scope-domains.md；manifest 增 domains 字段）
 spec:
   goal: 商业智能看板与分析——以业务视角接入统一目录、审批与对账
   origin:
@@ -17,7 +18,7 @@ spec:
     runtime: standalone
     lossyAllowed: false
   docs:
-    - { path: README.md, docType: Description, importance: 70, tags: [biz:overview] }
+    - { path: README.md, docType: Desc, importance: 70, tags: [biz:overview] }   # Description 不在注册表内，校正为 Desc
     - { path: docs/requirements.md, docType: Requirements, importance: 80, tags: [biz:requirements] }
     - { path: docs/datamodel.md, docType: DataDesign, importance: 85, tags: [biz:knowledge] }
   workflows:

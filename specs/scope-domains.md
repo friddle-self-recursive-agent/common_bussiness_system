@@ -42,6 +42,17 @@ spec:
 - `plugin-pages.md` 页面挂载按域过滤（business 页只在 business 控制台发现区）；
 - `docs/concerns.md` Concern 落 `business/<system>/`；权限缺省仍走 `permissions.md` 五闸。
 
+## 5.1 验收条款（验收锚=examples/ + scope-service）
+
+| # | 验收项 | 判据（可机械判定） | 锚点 |
+|---|---|---|---|
+| SD-A1 | 三域切面 | `metadata.domains ⊆ {core,business,shared}`；business 系统落 `business/<system>/` | 三件 manifest `domains: [business]`；service.yaml `scope: common-bussiness-system` |
+| SD-A2 | 一 scope 一 service 一 agent | scope-service `scopeRole: scope-agent`+`agentBinding`；三条 lint（域前缀/每 scope 至多一 service/一 agent 至多绑一） | 本文件 §2；`impl/business-console.md` mapping 备注 |
+| SD-A3 | workflow 层级 | `tier ∈ {builtin-default,business-template,instance}`；样例 `labels.biz/tier` 合规 | `examples/workflows/biz-system-import.yaml`(builtin-default)、`biz-reconcile.yaml`/`ci-reconcile.yaml`(business-template) |
+| SD-A4 | 默认 workflow 自带 | scope-service `defaultWorkflows` 声明即对账进业务工作流区；导入即带 | 本文件 §2/§3；`impl/business-console.md` how 表 |
+| SD-A5 | 软隔离非墙 | 默认 `view=core`/`view=business`；过渡 `view=all`；`eventScopes` 全域不硬拦 | 本文件 §4 |
+| SD-A6 | Concern 落域 | Concern `scope=business/<system>/`；`gate` 缺省 human；target/watch 只引用不复制 | `examples/concerns/company-info.contract-slow.yaml`；R-BIZ-13..16 |
+
 ## 6. 可行性
 
 | 风险 | 缓解 |

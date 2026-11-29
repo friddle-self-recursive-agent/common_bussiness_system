@@ -4,15 +4,17 @@
 
 ## 指标表
 
-| ID | 指标 | 计算 | 阈值 | 越限事件 | 处理 |
-|---|---|---|---|---|---|
-| M1 | 证照有效率 | effective / 总数 | < 0.98 | `LicenseEfficiencyLow` warn | 通知证照管理员 |
-| M2 | 证照到期未续数 | 状态=expired 且未 renewed 的计数 | > 0 | `LicenseExpired` danger | 人审续期（G1 关联） |
-| M3 | 用印违规次数 | 无审批用印记录数 | > 0 | `SealMisuse` danger | 冻结印章 + 人审 |
-| M4 | 银行对账差异笔数 | F5 对账差异 | > 0 | `BankReconcileDiff` danger | 触发 L2 对账循环 |
-| M5 | 合同审批超时率 | 超时审批数 / 总审批数 | > 0.05 | `ContractApprovalSlow` warn | 通知审批主体 |
-| M6 | 披露准时率 | 按期披露数 / 应披露数 | < 0.99 | `DisclosureLate` danger | 触发 L5 + 人审 |
-| M7 | 主体信息漂移数 | L1 对账差异 | > 0 | `EntityDrift` warn | 触发 L1 对账循环 |
+| ID | 标识 | 指标 | 计算 | 阈值 | 越限事件 | 处理 |
+|---|---|---|---|---|---|---|
+| M1 | `license-efficiency` | 证照有效率 | effective / 总数 | < 0.98 | `LicenseEfficiencyLow` warn | 通知证照管理员 |
+| M2 | `license-expired-count` | 证照到期未续数 | 状态=expired 且未 renewed 的计数 | > 0 | `LicenseExpired` danger | 人审续期（G1 关联） |
+| M3 | `seal-misuse-count` | 用印违规次数 | 无审批用印记录数 | > 0 | `SealMisuse` danger | 冻结印章 + 人审 |
+| M4 | `bank-reconcile-diff-count` | 银行对账差异笔数 | F5 对账差异 | > 0 | `BankReconcileDiff` danger | 触发 L2 对账循环 |
+| M5 | `contract-approval-slow-rate` | 合同审批超时率 | 超时审批数 / 总审批数 | > 0.05 | `ContractApprovalSlow` warn | 通知审批主体 |
+| M6 | `disclosure-on-time-rate` | 披露准时率 | 按期披露数 / 应披露数 | < 0.99 | `DisclosureLate` danger | 触发 L5 + 人审 |
+| M7 | `entity-drift-count` | 主体信息漂移数 | L1 对账差异 | > 0 | `EntityDrift` warn | 触发 L1 对账循环 |
+
+> **标识=机读引用名**：Concern 的 `watch.metrics`、`condition` 阈值注册、`MetricThreshold` 事件引用一律用「标识」列（如 `contract-approval-slow-rate`），不复制指标定义（R-BIZ-15）；`examples/concerns/company-info.contract-slow.yaml` 即按 M5 标识引用。
 
 ## 观测纪律
 

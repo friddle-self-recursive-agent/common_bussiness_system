@@ -77,6 +77,24 @@ spec:
 - manifest.revision 递增=变更声明；变更走 BIZ-WF-1 的变更路（静态闸+人审，不需要重导 docs 面已同步部分——对账④态判增量）；
 - 退役=manifest 标注 `spec.retired: true` + 审批 → 目录置 retired（投影降为只读历史），接入文档面保留（审计不删）。
 
+## 验收条款（验收锚=examples/ + 静态闸）
+
+> 每条判据可机械判定；正例=本仓三件 manifest，反例=构造后过静态闸应拒绝。验收=声明面自检，运行承载见 BIZ-WF-1。
+
+| # | 验收项 | 判据（可机械判定） | 锚点 |
+|---|---|---|---|
+| SI-A1 | 五段 schema 完整 | `apiVersion: biz/v1`+`kind: SystemImport`；docs 段非空；yaml.parse 通过；五段结构合法 | 正例=`examples/codie-bi.manifest.yaml`/`examples/company-info.manifest.yaml`/`service.yaml`；反例=删 docs→拒绝并列缺失段 |
+| SI-A2 | docType 合法 | 所有 `docs[].docType` ∈ `core/scheme.yaml` docTypes 注册表；出现 `Description`/`Knowledge`/`Spec`=拒绝 | 三件已全量对齐（Desc/Requirements/DataDesign/StateModel/Metrics/WorkflowDesign/Rule）；反例=codie-bi 旧 `Description` 词形 |
+| SI-A3 | 命名与域切面 | `name` kebab-case 且=`scope`（缺省 scope=name）；`domains ⊆ {core,business,shared}` | 三件 name/domains 合规（均 `[business]`） |
+| SI-A4 | docs 可达 | 每条 `path` 在 `origin.repo` 可达且含 frontmatter；失败=显式暂缓不冒充通过 | `service.yaml` 8 条 docs 路径本机可达（见 §7 校验记录） |
+| SI-A5 | 无放宽表达 | schema 无 `rules.relax`；`exemptions` 逐条带 `reason`+`approvedBy` | codie-bi 注释留痕（Description→Desc 校正）；反例=无理由 exemption |
+| SI-A6 | 角色受限 | `role: mechanism-base` 时 pages/binding 段必缺 | 反例=给 mechanism-base 加 pages→拒绝（BIZ-REQ-007） |
+| SI-A7 | 流程闭环 | BIZ-WF-1 六相位齐且 awaiting-approval 必人审；首轮对账置 imported | `docs/workflows.md` BIZ-WF-1；`examples/workflows/biz-system-import.yaml` |
+
+## 7. YAML 校验记录（2026-11-29）
+
+本仓三件 manifest + 页面/concern/workflow 样例全量 `yaml.safe_load` 通过；曾发现 `examples/concerns/company-info.contract-slow.yaml` 的 `ref` 含 `data.entities[contract]` 未加引号导致 flow mapping 解析失败，已按 YAML 规范加引号修复（docs/concerns.md §2 schema 例同修）。校验即 SI-A1/SI-A2 的第一道机械判据。
+
 ## 可行性分析
 
 | 风险 | 等级 | 说明 | 缓解 |

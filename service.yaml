@@ -17,15 +17,20 @@ spec:
     managedBy: deploy-system       # 独立运行面归 deploy-system（不与 core Go 二进制打包）
     runtime: standalone
     lossyAllowed: false            # 本系统是主线持久化（对照：内置侧独立 sqlite 可丢失）
-  docs:                            # 导入=接入设计文档面（docType 对齐 core_design 词表）
+  docs:                            # 导入=接入设计文档面（docType 全部取自 core/scheme.yaml 注册表；
+                                   # 2026-11-29 校正：原 Knowledge/Spec 词形不在注册表内（README 已知缺口），
+                                   # 按静态闸 docType 合法判据（specs/system-import.md §3）对齐最近合法值：
+                                   # knowledge.md（概览性知识面）→ Desc；specs/*.md（规范性条款）→ Rule。不即兴造第二套 docType。
     - { path: docs/requirements.md, docType: Requirements, importance: 90, tags: [biz:requirements] }
-    - { path: docs/knowledge.md, docType: Knowledge, importance: 80, tags: [biz:knowledge] }
+    - { path: docs/knowledge.md, docType: Desc, importance: 80, tags: [biz:knowledge] }
     - { path: docs/rules.md, docType: Rule, importance: 95, tags: [biz:rules] }
     - { path: docs/workflows.md, docType: WorkflowDesign, importance: 85, tags: [biz:workflows] }
-    - { path: specs/system-import.md, docType: Spec, importance: 95, tags: [biz:import] }
-    - { path: specs/plugin-pages.md, docType: Spec, importance: 85, tags: [biz:pages] }
-    - { path: specs/user-system-binding.md, docType: Spec, importance: 85, tags: [biz:binding] }
-    - { path: specs/permissions.md, docType: Spec, importance: 95, tags: [biz:permissions] }
+    - { path: docs/concerns.md, docType: Rule, importance: 85, tags: [biz:concerns] }   # 2026-11-29 关注项规范（declared-unwired，R-BIZ-13..16）
+    - { path: specs/system-import.md, docType: Rule, importance: 95, tags: [biz:import] }
+    - { path: specs/plugin-pages.md, docType: Rule, importance: 85, tags: [biz:pages] }
+    - { path: specs/user-system-binding.md, docType: Rule, importance: 85, tags: [biz:binding] }
+    - { path: specs/permissions.md, docType: Rule, importance: 95, tags: [biz:permissions] }
+    - { path: specs/scope-domains.md, docType: Rule, importance: 90, tags: [biz:scope] }   # 2026-11-29 业务域规范（domains 字段权威）
   workflows:                       # 默认 workflow 描述（声明面；运行=core-system Workflow 机制）
     - { name: biz-system-import, doc: docs/workflows.md#BIZ-WF-1, trigger: SystemImportRequested }
     - { name: biz-binding-approval, doc: docs/workflows.md#BIZ-WF-2, trigger: BindingRequested }

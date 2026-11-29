@@ -1,0 +1,51 @@
+# biz-reconcile — 业务对账循环（BIZ-WF-5 权威声明形式）。
+# 词形参照 core_system_instance/examples/workflows/*.yaml（apiVersion core/v1, kind Workflow）；
+# 业务相位用业务词形（R-BIZ-12），机制承载=core-system Workflow 机制，本文件只声明业务判据。
+apiVersion: core/v1
+kind: Workflow
+metadata:
+  name: biz-reconcile
+  scope: common-bussiness-system
+  labels:
+    biz/tier: business-template      # 默认 workflow 层级：scope-service 自带，导入即带（specs/scope-domains.md §3）
+spec:
+  enabled: false                     # 声明层模具——实例化后按需启用
+  immutableNodes: false
+  undeletable: false
+  services:
+    involved: [common-bussiness-system]
+    mode: act
+  triggers:
+    events:
+      types: [ReconcileTick, DriftReport, ExternalChanged]
+      minLevel: info
+    timer:
+      enabled: true
+      interval: 1d                   # 对账周期：level-triggered、幂等、全量（docs/workflows.md BIZ-WF-5）
+      resync: 1d
+  entryPoints:
+    - {node: check, phase: Checking, enabled: true, events: [ReconcileTick], description: "入口：定时/事件触发对账，四态逐项核对（①导入态②绑定态③挂载态④文档同步态）"}
+    - {node: check, phase: Checking, enabled: true, events: [DriftReport], description: "入口：上游漂移报告直接进入差异核对"}
+  approval:
+    mode: agent
+    autoCriteria: "判定流无写动作（只产出 InSync 或差异事件），全程自动；差异升级不需审批"
+    maxRiskLevel: low
+  phases:
+    - {name: check,        phase: Checking,   title: "1. 对账核对（四态判据逐项）",   unit: agent, op: reconcile-check, modelTier: standard, refDocs: [biz-reconcile]}
+    - {name: diff-notify,  phase: Reporting,  title: "2. 差异检出 → 对账失败事件 + DriftReport", unit: connectops, op: emit-drift, modelTier: low}
+    - {name: escalate,     phase: Reporting,  title: "3. 升级三路（owner-workflow / root / 通知审批主体）", unit: gate, op: escalate-route}
+  transitions:
+    - {from: Checking,  on: insync,  to: Reporting}
+    - {from: Checking,  on: diff,    to: Reporting}
+    - {from: Reporting, on: advance, to: Checking}
+  onEscalate: {action: pause, notify: bind-role}   # AUTO 处理不了的越限事件→暂停并通知挂载 role 的人（审批主体）
+  onFailed:
+    backoff: 30s*2^n
+    maxAttempts: 3
+    rollbackPolicy: never           # 对账只读，无回退面（scheme 枚举 never|auto|ask|by-step）
+    escalate: {to: root, notify: bind-role}
+  brakes: {cooldown: 2m, maxMutationsPerTick: 10}
+  regression:
+    statusWriteback: true           # 差异/InSync 回写系统目录现实态（imported/running/degraded/drifting，K-5）
+    targetPhaseOnConverge: InSync
+    reports: [DriftReport, SessionLog]

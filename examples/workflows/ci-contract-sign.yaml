@@ -1,0 +1,49 @@
+# ci-contract-sign — 合同提交审批流（docs/company-info/workflows.md 行 10 的权威声明形式）。
+# 层级=business-template（R-BIZ-3/财务高危动作示例，闸 G4=awaiting-approval 必人审）；
+# 词形参照 core_system_instance/examples/workflows/*.yaml（apiVersion core/v1, kind Workflow）。
+apiVersion: core/v1
+kind: Workflow
+metadata:
+  name: ci-contract-sign
+  scope: company-info-system
+  labels:
+    biz/tier: business-template
+spec:
+  enabled: false
+  immutableNodes: false
+  services:
+    involved: [company-info-system]
+    mode: act
+  triggers:
+    events:
+      types: [ContractSignRequested]
+      minLevel: info
+  entryPoints:
+    - {node: draft, phase: Drafted, enabled: true, events: [ContractSignRequested], description: "入口：合同提交请求（业务对象=contract，关联数据面引用）"}
+  approval:
+    mode: human                     # 高危动作默认人审（R-BIZ-3）；G4 闸
+    maxRiskLevel: high
+  phases:
+    - {name: draft,          phase: Drafted,          title: "1. 合同草稿（对象+数据面引用，不复制正文）", unit: agent,      op: ci-contract-draft, modelTier: standard}
+    - {name: legal-review,   phase: Reviewing,        title: "2. 法务审阅（条款合规判定）",               unit: agent,      op: ci-legal-check, modelTier: high}
+    - {name: finance-review, phase: Reviewing,        title: "3. 财务审阅（预算/账期判定，R-BIZ-3）",      unit: agent,      op: ci-finance-check, modelTier: high}
+    - {name: await-sign,     phase: AwaitingApproval, title: "4. 人审（G4：subject/金额/条款逐项）",       unit: gate,       op: approval-check}
+    - {name: sign,           phase: Signed,           title: "5. 签署与留痕（外部动作声明 undo=by-step）", unit: connectops, op: ci-contract-sign, modelTier: low}
+  transitions:
+    - {from: Drafted,          on: advance,          to: Reviewing}
+    - {from: Reviewing,        on: legal-ok,         to: Reviewing}      # 法务→财务复审（同 phase 内流转）
+    - {from: Reviewing,        on: review-pass,      to: AwaitingApproval}
+    - {from: Reviewing,        on: review-reject,    to: Drafted}
+    - {from: AwaitingApproval, on: ApprovalGranted,  to: Signed}
+    - {from: AwaitingApproval, on: ApprovalRejected, to: Drafted}
+  onEscalate: {action: pause, notify: bind-role}
+  onFailed:
+    backoff: 30s*2^n
+    maxAttempts: 3
+    rollbackPolicy: by-step         # 外部签署动作按 connectops 声明回退（R-BIZ-6 事务可回退）
+    escalate: {to: root, notify: bind-role}
+  brakes: {cooldown: 2m, maxMutationsPerTick: 5}
+  regression:
+    statusWriteback: true
+    targetPhaseOnConverge: InSync
+    reports: [SessionLog]

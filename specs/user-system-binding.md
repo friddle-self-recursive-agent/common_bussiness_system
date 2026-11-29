@@ -45,6 +45,18 @@ userSystemBinding:
 | `biz-approver` | 批五类闸（导入/挂载/绑定/workflow/权限） | 全部 |
 | `biz-admin` | 闸点分级调整、豁免审批 | permission-change（必人审，不可豁免自身） |
 
+## 验收条款（验收锚=examples/ + BIZ-WF-2）
+
+> 每条判据可机械判定；正例=codie-bi/company-info/service.yaml 的 binding 段，缺席例=sre-system.pages.yaml。
+
+| # | 验收项 | 判据（可机械判定） | 锚点 |
+|---|---|---|---|
+| USB-A1 | 三模式+缺席 | `mode ∈ {owned,bound,shared}`；缺席=未绑定（不冒充已登录态） | 正例=三件 manifest `mode: bound`；缺席例=`sre-system.pages.yaml`（注释已声明） |
+| USB-A2 | principal 映射 | `accountMapping: principal`；schema 无逐账号复制字段 | 三件 manifest 均 `principal` |
+| USB-A3 | 最小角色集 | `roles ⊆ v1 四角色词表`（biz-viewer/operator/approver/admin）；缺省只读 | company-info 三角色；codie-bi 单 `biz-viewer` |
+| USB-A4 | 变更审批+留痕 | BIZ-WF-2 相位齐；撤销同审；台账字段=谁/授了什么/为什么/何时撤 | `docs/workflows.md` BIZ-WF-2；本文件 §3 |
+| USB-A5 | 绑定态对账 | BIZ-WF-5② 声明↔台账↔用户系统现实授权三方一致；漂移=对账失败事件 | `docs/workflows.md` BIZ-WF-5②；`impl/business-console.md` 演进项 2 |
+
 ## 可行性分析
 
 | 风险 | 等级 | 说明 | 缓解 |

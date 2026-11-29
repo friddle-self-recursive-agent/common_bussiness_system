@@ -43,6 +43,19 @@ permissions:
 
 机制全复用：闸=Apply 准入的人审档（P7/P8）+ApprovalNeeded 事件+审批区；本规范只是把五类业务动作**缺省钉在人审档**并加分级受控面。零新权限机制。
 
+## 验收条款（验收锚=examples/ + 五闸）
+
+> 每条判据可机械判定；正例=四件 manifest 的 permissions 段。验收=声明面自检，审批运行见 §4。
+
+| # | 验收项 | 判据（可机械判定） | 锚点 |
+|---|---|---|---|
+| PM-A1 | 五闸齐+缺省全闭 | `permissions.gates` 五项齐（system-import/page-mount/binding-change/workflow-change/permission-change）；缺省=全闸 | 四件 manifest 均显式列五闸 |
+| PM-A2 | profile 必填 | `profile` 存在且=`strict-default`（出厂档）；缺省拒绝 | 四件 manifest `profile: strict-default` |
+| PM-A3 | 分级受控 | `overrides` 逐条带 `approvedBy`+`reason`；`permission-change` 闸永不进 auto/semi | 本文件 §2 约束 1/2 |
+| PM-A4 | 不可自批 | biz-admin 不豁免自己；approver 不批自己发起的动作 | 本文件 §2/可行性；R-BIZ-16 |
+| PM-A5 | 豁免留痕 | `exemptions` 逐条 `reason`+`approvedBy` 进台账；豁免率可巡检 | `specs/system-import.md` §2 `exemptions?`；本文件 §3 |
+| PM-A6 | 零新机制 | 闸=Apply 人审档+ApprovalNeeded 事件+审批区；无第二套权限实现 | `impl/business-console.md` how 表；本文件 §4 |
+
 ## 可行性分析
 
 | 风险 | 等级 | 说明 | 缓解 |

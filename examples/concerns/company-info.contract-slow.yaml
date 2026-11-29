@@ -1,0 +1,16 @@
+# 公司信息业务系统 Concern 示例（docs/concerns.md §2 schema 同形；R-BIZ-13 族验收锚）。
+# 只声明不执行（R-BIZ-14）；target/watch 只引用不复制（R-BIZ-15）；gate 缺省 human（R-BIZ-16）。
+apiVersion: biz/v1
+kind: Concern
+metadata: { name: contract-sign-slow-watch, scope: business/company-info-system, revision: 1 }
+spec:
+  target: { system: company-info-system, entity: contract, ref: "WorkService/business/company-info-system#data.entities[contract]" }
+  watch: { metrics: [contract-approval-slow-rate], events: [MetricThreshold, ContractApprovalSlow] }
+  condition: { op: gt, limit: 0.05, window: 1d, consecutive: 2 }   # M5 阈值（docs/company-info/metrics.md）
+  action:
+    - { kind: notify, target: role/biz-approver }
+    - { kind: workflow, target: workflows/ci-contract-sign, mode: propose }
+  gate: human                        # 缺省 human；auto 必带 overrides+approvedBy
+  owner: role/biz-operator
+  brakes: { cooldown: 2m, maxFiresPerWindow: 10 }
+status: { phase: watching, lastFired: null, hitCount: 0, drift: null }
