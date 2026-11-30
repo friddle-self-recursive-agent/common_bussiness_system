@@ -1,6 +1,6 @@
 # 业务关注项（Concern）规范
 
-> 2026-11-29 用户裁决：业务上层概念用 **Concern（关注项）** 统一承载——"我声明关心什么，系统替我盯着，命中了先给我看、再按我定的规矩处理"。**权威分层**：机制/契约=core_system `concepts/business-scope.md` §4 + `core/scheme.yaml` kind=Concern；业务语义=本文件。状态=定稿。
+> 2026-11-29 用户裁决：业务上层概念用 **Concern（关注项）** 统一承载——"我声明关心什么，系统替我盯着，命中了先给我看、再按我定的规矩处理"。**权威分层**：业务语义与概念=本文件（2026-11-30 用户裁决：Concern 概念从 core_design BusinessScope 移入本仓）；机制/契约=core_system `concepts/scope-system.md` §4 指针 + `core/scheme.yaml` kind=Concern + `concern-contract` Interface；机制承载原理=core_system `concepts/doctype-scope.md`。状态=定稿。
 
 ## 1. 定义与边界
 
