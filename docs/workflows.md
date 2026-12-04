@@ -36,7 +36,7 @@
 
 - **触发**：reconcile（ReconcileTick/定时；level-triggered、幂等、全量）
 - **对账四态**：①导入态（manifest ↔ 接入文档面一致）②绑定态（声明 ↔ 绑定台账一致）③挂载态（声明页面 ↔ 控制台呈现一致）④文档同步态（本仓文档 ↔ 设计文档面一致）
-- **收敛语义**：只有 InSync（此刻一致），没有"结完"；差异=对账失败事件+DriftReport，升级三路（owner-workflow/root/通知）——静默吞差异=缺陷
+- **收敛语义**：只有 InSync（此刻一致），没有"结完"；差异=对账失败事件+DriftReport，升级三路（owner-workflow、root、通知）——静默吞差异=缺陷
 
 ## BIZ-WF-6 文档维护（biz-docs-maintain）
 
