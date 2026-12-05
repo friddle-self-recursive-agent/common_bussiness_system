@@ -1,3 +1,9 @@
+---
+name: spec-system-import
+docType: Rule
+scope: common-bussiness-system
+---
+
 # 系统导入规范（System Import Spec v1）
 
 > 独立业务系统接入业务控制台的标准格式。设计权威=本文件；schema 即合同。状态=设计初稿（2026-11-27，待评审）。

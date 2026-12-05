@@ -1,3 +1,9 @@
+---
+name: spec-plugin-pages
+docType: Rule
+scope: common-bussiness-system
+---
+
 # 自定义页面规范（Plugin Pages Spec）
 
 > 被导入系统像插件一样**自带页面、自己控制**——业务控制台只负责发现、审批与挂载，不代写页面逻辑。场景样例：未来做一个 sre_system，这里能发现它有自定义界面并导入。状态=设计初稿（2026-11-27，待评审）。

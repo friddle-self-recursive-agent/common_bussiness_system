@@ -1,3 +1,9 @@
+---
+name: spec-scope-domains
+docType: Rule
+scope: common-bussiness-system
+---
+
 # 业务域规范（Scope Domains Spec）
 
 > 2026-11-29 用户裁决：scope 加顶层域切面（core/business/shared），目录即域+scope，各注册面带 domains/defaultScope，控制台按域软隔离展示。**机制权威=core_system `concepts/business-scope.md` §2**；本文件是业务侧的接入规范。状态=定稿。

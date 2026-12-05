@@ -1,3 +1,9 @@
+---
+name: biz-requirements
+docType: Requirements
+scope: common-bussiness-system
+---
+
 # 基础商业需求（BIZ-REQ）
 
 > 本系统的需求面：商业系统抽象层要满足什么、业务管理层要能做什么。编号稳定（BIZ-REQ-xxx），新增只追加不改名；每条带验收判据。状态=设计初稿（2026-11-27，待评审）。

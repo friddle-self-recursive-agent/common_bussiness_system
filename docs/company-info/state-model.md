@@ -1,3 +1,9 @@
+---
+name: company-info-state-model
+docType: StateModel
+scope: company-info-system
+---
+
 # 公司信息：对象与状态模型（StateModel）
 
 > 7 个业务对象，每个=闭合状态集 + 显式迁移表 + 主体纪律。状态词稳定（CI-S-x），现实态只由权威源回写（R-BIZ-1）。

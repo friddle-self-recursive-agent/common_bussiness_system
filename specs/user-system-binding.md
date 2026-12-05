@@ -1,3 +1,9 @@
+---
+name: spec-user-system-binding
+docType: Rule
+scope: common-bussiness-system
+---
+
 # 用户系统绑定规范（User System Binding Spec）
 
 > 被导入系统可以**自己绑定用户系统**——账号从哪来、谁是谁、能以什么角色进本系统。本规范定绑定的声明、审批与生命周期。状态=设计初稿（2026-11-27，待评审）。

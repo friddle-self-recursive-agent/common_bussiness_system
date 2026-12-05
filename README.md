@@ -44,6 +44,8 @@ common_bussiness_system        本仓：商业抽象层 + 业务管理层（独�
 | `examples/` | 真实示例 | codie-bi/company-info 导入清单、sre-system 页面声明、`concerns/`（Concern 样例）、`workflows/`（4 件 workflow 权威声明样例） |
 | `docs/company-info/` | **公司信息业务流完整设计** | 第一个按五域框架构建的具体业务系统实例（对象/流/控制/观测/循环），配套 `examples/company-info.manifest.yaml` |
 | `impl/` | 实现占位 | 独立运行形态声明（deploy-system 管理；非 go 打包） |
+| `cmd/` | **connectops CLI binary** | 4 个声明 op 的独立执行器（lintctl/driftctl/statusctl/signctl；五方法 get/plan/apply/verify/undo；决策表=docs/ops-decision.md） |
+| `internal/` | Go 实现核心 | internal/lint（schema v1 六判据静态闸）+ internal/opswire（cli 信封与统一入口，词形对齐 opschannel.go） |
 
 ## 2.1 已构建的业务系统实例：company-info-system
 

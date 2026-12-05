@@ -1,3 +1,9 @@
+---
+name: biz-workflows
+docType: WorkflowDesign
+scope: common-bussiness-system
+---
+
 # 默认 Workflow 描述（BIZ-WF）
 
 > 业务管理层默认流程的声明面。编号稳定（BIZ-WF-x）；运行承载=core-system Workflow 机制（相位机/审批闸/对账循环），本文件只做业务描述。状态=定稿（终态制）。

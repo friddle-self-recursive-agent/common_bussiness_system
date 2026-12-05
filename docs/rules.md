@@ -1,3 +1,9 @@
+---
+name: biz-rules
+docType: Rule
+scope: common-bussiness-system
+---
+
 # 业务设计规则（R-BIZ 规则族）
 
 > 规则编号稳定（R-BIZ-x），被导入系统继承；允许收紧、禁止放宽红线。R-BIZ-1..7 承接自 core_design（权威自 2026-11-27 起迁至本仓）；R-BIZ-8..12 为导入族新增；R-BIZ-13..16 为关注族（2026-11-29）。状态=定稿（终态制）。

@@ -1,3 +1,9 @@
+---
+name: company-info-metrics
+docType: Metrics
+scope: company-info-system
+---
+
 # 公司信息：观测指标（Metrics）
 
 > 无指标不上线（R-BIZ-5）。指标只读，阈值只在声明面注册；越限产事件，不直接改业务对象状态。

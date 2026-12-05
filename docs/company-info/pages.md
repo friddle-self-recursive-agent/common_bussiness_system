@@ -1,3 +1,9 @@
+---
+name: company-info-pages
+docType: WorkflowDesign
+scope: company-info-system
+---
+
 # 公司信息：页面声明（Plugin Pages）
 
 > 按 `specs/plugin-pages.md` 声明本系统自带页面；控制台只负责发现/审批/挂载，不代写页面逻辑（R-BIZ-10）。

@@ -1,3 +1,9 @@
+---
+name: biz-knowledge
+docType: Desc
+scope: common-bussiness-system
+---
+
 # 商业知识（Knowledge）
 
 > 商业系统抽象层的知识面：怎么用同一把刀分析任何企业/业务系统。编号引用词形 `knowledge.md#K-x`。状态=设计初稿（2026-11-27，待评审）。

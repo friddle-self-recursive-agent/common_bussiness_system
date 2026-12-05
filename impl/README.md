@@ -10,6 +10,7 @@
 | 部署管理 | deploy-system（标准格式：本仓 service.yaml 即部署声明雏形；部署面细节由 deploy-system 规范承接） |
 | 机制依赖 | 复用 core-system 机制（Apply/Workflow/Permission/Event）——以独立 cored 实例或轻量接入运行，形态随实现轮裁决 |
 | 持久化 | 主线持久化（lossyAllowed: false）；观测类运行数据可落独立 sqlite（可丢失隔离，event.md 规则 21③ 同口径） |
+| connectops | 4 个声明 op 以独立 CLI binary 实现（cmd/lintctl/driftctl/statusctl/signctl；cli|http 决策=docs/ops-decision.md，全部 cli） |
 
 ## 实现轮待裁决（open items）
 

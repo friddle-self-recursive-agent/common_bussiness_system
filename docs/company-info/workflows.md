@@ -1,3 +1,9 @@
+---
+name: company-info-workflows
+docType: WorkflowDesign
+scope: company-info-system
+---
+
 # 公司信息：业务工作流声明（BIZ-WF 映射）
 
 > 本系统不定义新机制；每条 workflow 是 CBS `docs/workflows.md` 六条默认流的业务实例，运行承载=core-system Workflow 机制。

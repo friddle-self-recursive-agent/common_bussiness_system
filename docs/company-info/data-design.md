@@ -1,3 +1,9 @@
+---
+name: company-info-data-design
+docType: DataDesign
+scope: company-info-system
+---
+
 # 公司信息：数据流与控制闸门
 
 ## 1. 数据流（DataDesign）

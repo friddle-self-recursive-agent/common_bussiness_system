@@ -1,3 +1,9 @@
+---
+name: company-info-readme
+docType: Requirements
+scope: company-info-system
+---
+
 # 公司信息业务系统（company-info-system）
 
 > 用 common_bussiness_system 的五域框架构建的第一个完整业务流设计。状态=设计初稿（2026-11-29，待评审）；权威=本目录 + `examples/company-info.manifest.yaml`。编号稳定（CI-x），新增只追加不改名。

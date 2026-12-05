@@ -1,3 +1,9 @@
+---
+name: spec-permissions
+docType: Rule
+scope: common-bussiness-system
+---
+
 # 权限缺省要求（Permissions Spec）
 
 > 2026-11-27 用户裁决：**默认要求权限和权限要求很高**。本文件定业务管理层的权限缺省：五类闸、分级、豁免纪律。状态=设计初稿（2026-11-27，待评审）。

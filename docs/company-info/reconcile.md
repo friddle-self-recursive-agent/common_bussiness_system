@@ -1,3 +1,9 @@
+---
+name: company-info-reconcile
+docType: WorkflowDesign
+scope: company-info-system
+---
+
 # 公司信息：对账循环（Reconcile）
 
 > 5 条 level-triggered 对账循环，幂等、全量、收敛而非"结完"。差异=对账失败事件 + DriftReport，升级三路（BIZ-WF-5）。
