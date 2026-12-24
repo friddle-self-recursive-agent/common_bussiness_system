@@ -10,6 +10,7 @@ import (
 	"regexp"
 	"strings"
 
+	"github.com/friddle-self-recursive-agent/common_bussiness_system/schemelib"
 	"gopkg.in/yaml.v3"
 )
 
@@ -76,13 +77,7 @@ func LoadDocTypeRegistry(registryPath string) (map[string]bool, error) {
 	if err != nil {
 		return nil, fmt.Errorf("docType 注册表不可读（CBS_SCHEME_REGISTRY=%s）: %w", registryPath, err)
 	}
-	var scheme struct {
-		Spec struct {
-			DocTypes []struct {
-				Name string `yaml:"name"`
-			} `yaml:"docTypes"`
-		} `yaml:"spec"`
-	}
+	var scheme schemelib.Scheme
 	if err := yaml.Unmarshal(raw, &scheme); err != nil {
 		return nil, fmt.Errorf("docType 注册表解析失败: %w", err)
 	}

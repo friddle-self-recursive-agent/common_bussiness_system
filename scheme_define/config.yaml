@@ -1,0 +1,9 @@
+# Wire keys used by common_bussiness_system. Keep runtime values and credentials out of this file.
+package: schemelib
+types:
+  Scheme:
+    - {name: Spec, key: spec, type: "Registry"}
+  Registry:
+    - {name: DocTypes, key: docTypes, type: "[]DocumentType"}
+  DocumentType:
+    - {name: Name, key: name, type: "string"}
